@@ -1,0 +1,19 @@
+FREEPDF STUDIO — GITHUB PAGES PUBLISHING
+
+1. Go to GitHub and sign in as Bilal947.
+2. Click the + button in the upper-right corner, then New repository.
+3. Repository name: freepdf-studio
+4. Choose Public.
+5. Click Create repository.
+6. Extract this ZIP on your computer.
+7. In the new repository, click Add file > Upload files.
+8. Drag EVERY extracted item into GitHub, including the assets folder.
+   Do not upload this ZIP as one file.
+9. Click Commit changes.
+10. Open Settings > Pages.
+11. Source: Deploy from a branch.
+12. Branch: main. Folder: /(root). Click Save.
+13. The public app address will be:
+    https://bilalresearch8.github.io/freepdf-studio/
+
+Opening index.html directly on your computer is not the public app. Use the GitHub Pages URL after publishing.

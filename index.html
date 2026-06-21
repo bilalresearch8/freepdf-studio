@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Edit and sign PDFs privately in your browser. Files never leave your device." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://bilalresearch8.github.io/freepdf-studio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FreePDF Studio — Free Online PDF Editor and Signer" />
+    <meta property="og:description" content="Add text, dates, checkmarks, and signatures to PDFs for free. Your files stay in your browser and are never uploaded to a server." />
+    <meta property="og:url" content="https://bilalresearch8.github.io/freepdf-studio/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="FreePDF Studio — Free Online PDF Editor and Signer" />
+    <meta name="twitter:description" content="Edit and sign PDF files privately in your browser for free." />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "FreePDF Studio",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "url": "https://bilalresearch8.github.io/freepdf-studio/",
+      "description": "A free browser-based PDF editor and signer for adding text, dates, checkmarks, and visual electronic signatures.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    }
+    </script>
+    <title>FreePDF Studio - Edit and Sign PDFs Privately</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-BOllhH3Q.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C8C4p7RF.css">
+    <style>
+      .seo-content{max-width:1000px;margin:36px auto;padding:0 24px 44px;color:#1f2937;line-height:1.65}
+      .seo-content h2{font-size:1.7rem;margin:0 0 10px;color:#0f172a}
+      .seo-content h3{font-size:1.1rem;margin:24px 0 6px;color:#0f172a}
+      .seo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+      .seo-card{border:1px solid #e5e7eb;border-radius:14px;padding:18px;background:#fff}
+      @media(max-width:760px){.seo-grid{grid-template-columns:1fr}}
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="FreePDF Studio home">
+          <span class="brand-mark">F</span>
+          <span>
+            <strong>FreePDF Studio</strong>
+            <small>Private PDF editing in your browser</small>
+          </span>
+        </a>
+        <div class="privacy-pill" title="Your PDF is processed locally in this browser">
+          <span class="privacy-dot"></span>
+          Files stay on your device
+        </div>
+      </header>
+
+      <main class="app-shell">
+        <aside class="sidebar" aria-label="PDF editing tools">
+          <button class="primary-button" id="uploadButton" type="button">
+            <span>Upload PDF</span>
+          </button>
+          <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden />
+
+          <div class="tool-section">
+            <p class="section-label">Add</p>
+            <button class="tool-button" id="addTextButton" type="button" disabled>
+              <span class="tool-icon">T</span>
+              <span>Text</span>
+            </button>
+            <button class="tool-button" id="signatureButton" type="button" disabled>
+              <span class="tool-icon signature-icon">✍</span>
+              <span>Signature</span>
+            </button>
+            <button class="tool-button" id="dateButton" type="button" disabled>
+              <span class="tool-icon">◷</span>
+              <span>Date</span>
+            </button>
+            <button class="tool-button" id="checkButton" type="button" disabled>
+              <span class="tool-icon">✓</span>
+              <span>Checkmark</span>
+            </button>
+          </div>
+
+          <div class="tool-section">
+            <p class="section-label">Edit</p>
+            <button class="tool-button" id="undoButton" type="button" disabled>
+              <span class="tool-icon">↶</span>
+              <span>Undo</span>
+            </button>
+            <button class="tool-button" id="redoButton" type="button" disabled>
+              <span class="tool-icon">↷</span>
+              <span>Redo</span>
+            </button>
+            <button class="tool-button danger" id="deleteButton" type="button" disabled>
+              <span class="tool-icon">×</span>
+              <span>Delete selected</span>
+            </button>
+          </div>
+
+          <div class="sidebar-spacer"></div>
+
+          <button class="download-button" id="downloadButton" type="button" disabled>
+            Download finished PDF
+          </button>
+          <p class="legal-note">This creates a visual electronic signature, not a certificate-based digital signature.</p>
+        </aside>
+
+        <section class="workspace" aria-label="PDF workspace">
+          <div class="workspace-toolbar">
+            <div>
+              <strong id="documentName">No PDF selected</strong>
+              <span id="pageCount"></span>
+            </div>
+            <div class="status" id="statusText">Upload a PDF to begin</div>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-illustration" aria-hidden="true">
+              <div class="paper-back"></div>
+              <div class="paper-front">
+                <span></span><span></span><span></span>
+                <div class="signature-line"></div>
+              </div>
+            </div>
+            <h1>Edit and sign PDFs for free</h1>
+            <p>Add text, signatures, dates, and checkmarks. Your document is processed locally and is not uploaded to a server.</p>
+            <button class="secondary-button" id="emptyUploadButton" type="button">Choose a PDF</button>
+          </div>
+
+          <div class="placement-banner" id="placementBanner" hidden>
+            <span id="placementMessage">Click a page to place the item.</span>
+            <button id="cancelPlacementButton" type="button">Cancel</button>
+          </div>
+
+          <div class="pages-container" id="pagesContainer" aria-live="polite"></div>
+        </section>
+      </main>
+
+
+      <section class="seo-content" aria-labelledby="about-freepdf">
+        <h2 id="about-freepdf">Free online PDF editor and signer</h2>
+        <p>FreePDF Studio lets you add text, dates, checkmarks, and a drawn or uploaded signature to a PDF directly in your web browser. No account is required, and your document is processed on your own device.</p>
+        <div class="seo-grid">
+          <div class="seo-card"><h3>How to sign a PDF</h3><p>Upload your PDF, choose Signature, draw or upload your signature, place it on the page, then download the completed PDF.</p></div>
+          <div class="seo-card"><h3>Private by design</h3><p>Your PDF is not sent to an application server. Editing and export happen locally inside the browser.</p></div>
+          <div class="seo-card"><h3>Completely free</h3><p>Use the core editing and signing tools without subscriptions, watermarks, or account registration.</p></div>
+        </div>
+        <h3>Can this change existing PDF text?</h3>
+        <p>This version adds new content on top of the PDF. It does not delete or rewrite text already embedded in the original document.</p>
+        <h3>Is this a certificate-based digital signature?</h3>
+        <p>No. It creates a visual electronic signature. Check the requirements of the organization receiving your document when a cryptographic certificate or identity verification is required.</p>
+      </section>
+
+      <footer class="footer">
+        <span>FreePDF Studio MVP</span>
+        <nav>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+        </nav>
+      </footer>
+    </div>
+
+    <dialog id="textDialog" class="modal">
+      <form method="dialog" id="textForm">
+        <div class="modal-header">
+          <div>
+            <h2>Add text</h2>
+            <p>Enter the text you want to place on the PDF.</p>
+          </div>
+          <button class="icon-button" type="button" value="cancel" aria-label="Close">×</button>
+        </div>
+        <label>
+          Text
+          <textarea id="textValue" rows="4" maxlength="500" placeholder="Type here..." required></textarea>
+        </label>
+        <div class="field-row">
+          <label>
+            Size
+            <select id="textSize">
+              <option value="10">10 pt</option>
+              <option value="12">12 pt</option>
+              <option value="14" selected>14 pt</option>
+              <option value="16">16 pt</option>
+              <option value="20">20 pt</option>
+              <option value="24">24 pt</option>
+              <option value="32">32 pt</option>
+            </select>
+          </label>
+          <label>
+            Color
+            <input id="textColor" type="color" value="#111827" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="secondary-button" value="cancel" type="button" id="cancelTextButton">Cancel</button>
+          <button class="primary-button" value="default" type="submit">Place text</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="signatureDialog" class="modal signature-modal">
+      <form method="dialog" id="signatureForm">
+        <div class="modal-header">
+          <div>
+            <h2>Create your signature</h2>
+            <p>Draw with your mouse, finger, or stylus, or upload an image.</p>
+          </div>
+          <button class="icon-button" type="button" value="cancel" aria-label="Close">×</button>
+        </div>
+
+        <div class="signature-tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="draw">Draw</button>
+          <button type="button" class="tab" data-tab="upload">Upload image</button>
+        </div>
+
+        <div class="tab-panel active" id="drawPanel">
+          <div class="signature-pad-wrap">
+            <canvas id="signatureCanvas" width="720" height="240" aria-label="Signature drawing area"></canvas>
+          </div>
+          <button type="button" class="text-button" id="clearSignatureButton">Clear drawing</button>
+        </div>
+
+        <div class="tab-panel" id="uploadPanel">
+          <label class="image-upload-box" for="signatureImageInput">
+            <strong>Choose a PNG or JPG</strong>
+            <span>A transparent PNG usually looks best.</span>
+          </label>
+          <input id="signatureImageInput" type="file" accept="image/png,image/jpeg" hidden />
+          <img id="signaturePreview" alt="Uploaded signature preview" hidden />
+        </div>
+
+        <div class="modal-actions">
+          <button class="secondary-button" type="button" id="cancelSignatureButton">Cancel</button>
+          <button class="primary-button" type="submit">Use signature</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  </body>
+</html>
